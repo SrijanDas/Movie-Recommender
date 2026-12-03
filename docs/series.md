@@ -16,7 +16,8 @@ members, plain header for visitors). All three prefixes are public in `proxy.ts`
   `getSeasonAction` in `app/series/actions.ts`.
 - `/person/[id]`: a cast or crew member (`getPerson`, `/person/{id}` with `combined_credits`): portrait,
   department, birth/death, biography (first paragraph, rest behind "Read more"), and up to 60 films and
-  series, best known (most votes) first, with their role. Talk/news shows, "as Self" appearances and
+  series they acted in or directed (other crew jobs are left out), best known (most votes) first, with
+  their role. Talk/news shows, "as Self" appearances and
   posterless credits are dropped.
 
 Film and series pages render through `TitleDetails` in `components/movies/title-page.tsx`; each page only

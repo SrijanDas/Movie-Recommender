@@ -17,11 +17,14 @@ const AS_SELF = /\b(self|himself|herself|themselves)\b/i;
 const DEPARTMENT: Record<string, string> = { Acting: "Actor", Directing: "Director", Writing: "Writer", Production: "Producer" };
 const CREDITS_SHOWN = 60;
 
-// Everything they acted in, directed, wrote… once each, best known first,
-// with the role they had on it.
+// Everything they acted in or directed, once each, best known first,
+// with the role they had on it. Writing, producing and other crew jobs are left out.
 function filmography(person: TmdbPerson): { title: SearchResult; note: string }[] {
   const seen = new Map<string, { title: SearchResult; note: string }>();
-  const credits: TmdbPersonCredit[] = [...person.combined_credits.cast, ...person.combined_credits.crew];
+  const credits: TmdbPersonCredit[] = [
+    ...person.combined_credits.cast,
+    ...person.combined_credits.crew.filter((c) => c.job === "Director"),
+  ];
   for (const c of credits) {
     if (!c.poster_path || AS_SELF.test(c.character ?? "") || c.genre_ids.some((g) => APPEARANCE_GENRES.has(g))) continue;
     const title =
